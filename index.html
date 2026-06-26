@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sidharth portal - Login</title>
+
+    <link rel="stylesheet" href="https://pyscript.net/releases/2026.3.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2026.3.1/core.js"></script>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            color: #172033;
+            background: #ffffff;
+        }
+
+        .challenge-hero { margin-bottom: 28px; text-align: center; }
+        .challenge-hero .challenge-label { margin-bottom: 10px; font-size: 17px; letter-spacing: 4px; color: #e56b2f; font-weight: bold; text-transform: uppercase; }
+        .challenge-hero .challenge-title { font-size: 56px; line-height: 1; margin: 0; color: #172033; }
+        .challenge-hero .challenge-title span { color: #e56b2f; }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 32px;
+            background-color: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 18px 50px rgba(45, 73, 130, 0.15);
+        }
+
+        .brand {
+            margin: -32px -32px 28px;
+            padding: 22px 28px;
+            background-color: #000000;
+            border-radius: 18px 18px 0 0;
+            text-align: center;
+        }
+        .company-name { color: white; font-size: 30px; font-weight: bold; }
+        .owner-name { color: #cccccc; font-size: 14px; margin-top: 8px; }
+
+        h1 { margin-top: 0; margin-bottom: 8px; color: #2448a7; font-size: 24px; }
+        .intro { margin-top: 0; margin-bottom: 24px; color: #667085; line-height: 1.5; }
+
+        .field { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 7px; font-weight: bold; font-size: 15px; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #c8d0df;
+            border-radius: 8px;
+            background: #fff;
+            color: #172033;
+        }
+        input:focus { border-color: #356ae6; outline: 3px solid #dbe7ff; }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background-color: #356ae6;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover { background-color: #2856c5; }
+
+        .msg {
+            min-height: 24px;
+            margin-top: 16px;
+            margin-bottom: 0;
+            font-weight: bold;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .toggle-row {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #e4e9f2;
+            text-align: center;
+            font-size: 14px;
+            color: #667085;
+        }
+        .toggle-link {
+            color: #356ae6;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        .toggle-link:hover { color: #2856c5; }
+
+        .hidden { display: none; }
+
+        .strength-bar { height: 4px; border-radius: 2px; background: #e4e9f2; margin-top: 8px; overflow: hidden; }
+        .strength-fill { height: 100%; border-radius: 2px; width: 0%; transition: width 0.3s, background 0.3s; }
+        .strength-label { font-size: 12px; color: #667085; margin-top: 4px; }
+
+        @media (max-width: 500px) {
+            body { padding: 16px; }
+            .challenge-hero { margin-bottom: 20px; }
+            .challenge-hero .challenge-title { font-size: 38px; }
+            .login-card { padding: 24px; }
+            .brand { margin: -24px -24px 24px; padding: 20px 24px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="challenge-hero">
+        <p class="challenge-label">Sidharth portal</p>
+        <h2 class="challenge-title">Learn to <span>Build</span></h2>
+    </header>
+
+    <main class="login-card">
+        <header class="brand">
+            <div class="company-name">YaegerSoft</div>
+            <div class="owner-name">Sidharth CS</div>
+        </header>
+
+        <!-- LOGIN PANEL -->
+        <div id="login-panel">
+            <h1>YaegerSoft login</h1>
+            <p class="intro">Enter your username and password to continue.</p>
+
+            <div class="field">
+                <label for="l-username">Username</label>
+                <input id="l-username" type="text" placeholder="Enter username">
+            </div>
+            <div class="field">
+                <label for="l-password">Password</label>
+                <input id="l-password" type="password" placeholder="Enter password">
+            </div>
+
+            <button type="button" py-click="login">Login</button>
+            <p id="login-msg" class="msg"></p>
+
+            <div class="toggle-row">
+                Don't have an account?
+                <span class="toggle-link" py-click="show_signup">Sign up</span>
+            </div>
+        </div>
+
+        <!-- SIGN UP PANEL -->
+        <div id="signup-panel" class="hidden">
+            <h1>Create account</h1>
+            <p class="intro">Fill in the details below to get started.</p>
+
+            <div class="field">
+                <label for="s-name">Full name</label>
+                <input id="s-name" type="text" placeholder="Your full name">
+            </div>
+            <div class="field">
+                <label for="s-username">Username</label>
+                <input id="s-username" type="text" placeholder="Choose a username">
+            </div>
+            <div class="field">
+                <label for="s-password">Password</label>
+                <input id="s-password" type="password" placeholder="Choose a password" py-input="check_strength">
+                <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+                <div class="strength-label" id="strength-label"></div>
+            </div>
+            <div class="field">
+                <label for="s-confirm">Confirm password</label>
+                <input id="s-confirm" type="password" placeholder="Re-enter your password">
+            </div>
+
+            <button type="button" py-click="signup">Create account</button>
+            <p id="signup-msg" class="msg"></p>
+
+            <div class="toggle-row">
+                Already have an account?
+                <span class="toggle-link" py-click="show_login">Log in</span>
+            </div>
+        </div>
+    </main>
+
+    <script type="py">
+from pyscript import document
+
+# In-memory user store with demo account
+users = {"sidharthcs": "python123"}
+
+def set_msg(element_id, text, success):
+    el = document.querySelector("#" + element_id)
+    el.innerText = text
+    el.style.color = "green" if success else "red"
+
+def clear_msgs(*args):
+    document.querySelector("#login-msg").innerText = ""
+    document.querySelector("#signup-msg").innerText = ""
+
+def show_signup(event):
+    clear_msgs()
+    document.querySelector("#login-panel").classList.add("hidden")
+    document.querySelector("#signup-panel").classList.remove("hidden")
+
+def show_login(event):
+    clear_msgs()
+    document.querySelector("#signup-panel").classList.add("hidden")
+    document.querySelector("#login-panel").classList.remove("hidden")
+
+def login(event):
+    username = document.querySelector("#l-username").value.strip()
+    password = document.querySelector("#l-password").value
+
+    if not username:
+        set_msg("login-msg", "Please enter your username.", False)
+    elif not password:
+        set_msg("login-msg", "Please enter your password.", False)
+    elif username not in users:
+        set_msg("login-msg", "Username not found.", False)
+    elif users[username] != password:
+        set_msg("login-msg", "Password is incorrect.", False)
+    else:
+        set_msg("login-msg", "✓ Login successful! Welcome, " + username + ".", True)
+
+def signup(event):
+    name     = document.querySelector("#s-name").value.strip()
+    username = document.querySelector("#s-username").value.strip()
+    password = document.querySelector("#s-password").value
+    confirm  = document.querySelector("#s-confirm").value
+
+    if not name:
+        set_msg("signup-msg", "Please enter your full name.", False)
+    elif not username:
+        set_msg("signup-msg", "Please choose a username.", False)
+    elif len(username) < 4:
+        set_msg("signup-msg", "Username must be at least 4 characters.", False)
+    elif username in users:
+        set_msg("signup-msg", "That username is already taken.", False)
+    elif len(password) < 6:
+        set_msg("signup-msg", "Password must be at least 6 characters.", False)
+    elif password != confirm:
+        set_msg("signup-msg", "Passwords do not match.", False)
+    else:
+        users[username] = password
+        set_msg("signup-msg", "✓ Account created! You can now log in.", True)
+        document.querySelector("#l-username").value = username
+        document.querySelector("#l-password").value = ""
+
+def check_strength(event):
+    val   = document.querySelector("#s-password").value
+    fill  = document.querySelector("#strength-fill")
+    label = document.querySelector("#strength-label")
+
+    score = 0
+    if len(val) >= 6:                          score += 1
+    if len(val) >= 10:                         score += 1
+    if any(c.isupper() for c in val):          score += 1
+    if any(c.isdigit() for c in val):          score += 1
+    if any(not c.isalnum() for c in val):      score += 1
+
+    levels = ["", "Weak", "Fair", "Good", "Strong", "Very strong"]
+    colors = ["", "#e24b4a", "#EF9F27", "#639922", "#1D9E75", "#1D9E75"]
+
+    pct = 0 if not val else round((score / 5) * 100)
+    fill.style.width      = str(pct) + "%"
+    fill.style.background = colors[score] if score else ""
+    label.innerText       = levels[score] if val else ""
+    </script>
+
+</body>
+</html>
